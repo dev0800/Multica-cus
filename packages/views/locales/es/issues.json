@@ -1786,7 +1786,10 @@
       "step_off": "Desactivado: este flujo de trabajo deja fuera el estado. Actívalo en la lista de pasos para usarlo.",
       "status_new_hint": "Un estado nuevo. Se añade a la biblioteca de estados al guardar.",
       "no_other_status": "Todos los estados ya son un paso.",
-      "no_handoff_step": "Este paso no traspasa: las tareas que entran en él mantienen su asignado y no inician ninguna ejecución."
+      "no_handoff_step": "Este paso no traspasa: las tareas que entran en él mantienen su asignado y no inician ninguna ejecución.",
+      "view_list": "Lista",
+      "view_graph": "Gráfico",
+      "graph_hint": "Haz clic en un paso para editar su traspaso."
     },
     "mapping": {
       "title": "Mover tareas a {{name}}",

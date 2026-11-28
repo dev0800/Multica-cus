@@ -1793,7 +1793,10 @@
       "step_off": "Switched off: this workflow leaves the status out. Turn it on in the step list to use it.",
       "status_new_hint": "A new status. It is added to the status library when you save.",
       "no_other_status": "Every status is already a step.",
-      "no_handoff_step": "This step doesn't hand off: issues entering it keep their assignee and start no run."
+      "no_handoff_step": "This step doesn't hand off: issues entering it keep their assignee and start no run.",
+      "view_list": "List",
+      "view_graph": "Graph",
+      "graph_hint": "Click a step to edit its handoff."
     },
     "mapping": {
       "title": "Move issues into {{name}}",

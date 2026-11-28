@@ -78,6 +78,7 @@ import { BriefPreviewDialog, HandoffFields, savedHandoff } from "./handoff-form"
 import { stepHandlerActor, useStepHandlerLabel } from "./step-handler";
 import { WORKFLOW_TEMPLATES, type WorkflowTemplateId } from "./templates";
 import { WorkflowMappingDialog } from "./workflow-mapping-dialog";
+import { WorkflowGraph, type WorkflowGraphEdge, type WorkflowGraphNode } from "./workflow-graph";
 
 /**
  * The name and description edit in place. A hover or focus background tells
@@ -261,6 +262,7 @@ export function WorkflowEditorPage({
   const [newName, setNewName] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [view, setView] = useState<"list" | "graph">("list");
   useEffect(() => setDraft(baseline), [baseline]);
   // The catalog can load or change under an open draft; that must not re-seed it.
   useEffect(
@@ -436,6 +438,52 @@ export function WorkflowEditorPage({
     setSelected("todo");
   };
 
+  const byKey = new Map(listed.map((c) => [columnKey(c), c.id]));
+  const graphNodes: WorkflowGraphNode[] = listed.map((column) => {
+    const off = isOff(column);
+    const handoff = off ? undefined : draft.handoffs[column.id];
+    const key = "status_key" in column ? column.status_key : null;
+    const handlerLabel = (() => {
+      switch (handoff?.handler.type ?? "none") {
+        case "agent":
+          return t(($) => $.workflows.handler.agent);
+        case "squad":
+          return t(($) => $.workflows.handler.squad);
+        case "member":
+          return t(($) => $.workflows.handler.member);
+        case "project_lead":
+          return t(($) => $.workflows.handler.project_lead);
+        case "creator":
+          return t(($) => $.workflows.handler.creator);
+        default:
+          return t(($) => $.workflows.handler.none);
+      }
+    })();
+    return {
+      id: column.id,
+      label: columnLabel(columnKey(column)),
+      color: (key ? catalog.colorOf(key) : null) ?? "#6366f1",
+      handler: handlerLabel,
+      nextLabel: off ? null : columnLabel(nextOf(column, draft.handoffs[column.id])),
+      start: key === "todo",
+      off,
+      selected: current.id === column.id,
+    };
+  });
+  const graphEdges: WorkflowGraphEdge[] = [];
+  for (const column of listed) {
+    const off = isOff(column);
+    const handoff = draft.handoffs[column.id];
+    if (!off) {
+      const target = byKey.get(nextOf(column, handoff));
+      if (target && target !== column.id) graphEdges.push({ from: column.id, to: target, kind: "next" });
+    }
+    const backTarget = handoff?.back_status_key ? byKey.get(handoff.back_status_key) : undefined;
+    if (backTarget && backTarget !== column.id) {
+      graphEdges.push({ from: column.id, to: backTarget, kind: "back" });
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div className="space-y-3">
@@ -522,8 +570,52 @@ export function WorkflowEditorPage({
         </div>
       </div>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-        <div className="min-w-0">
+      <div className="flex items-center justify-between gap-3">
+        <div className="inline-flex items-center rounded-lg border border-surface-border p-0.5">
+          <button
+            type="button"
+            onClick={() => setView("list")}
+            aria-pressed={view === "list"}
+            className={cn(
+              "rounded-md px-2.5 py-1 text-caption transition-colors",
+              view === "list" ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {t(($) => $.workflows.editor.view_list)}
+          </button>
+          <button
+            type="button"
+            onClick={() => setView("graph")}
+            aria-pressed={view === "graph"}
+            className={cn(
+              "rounded-md px-2.5 py-1 text-caption transition-colors",
+              view === "graph" ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {t(($) => $.workflows.editor.view_graph)}
+          </button>
+        </div>
+        {view === "graph" && (
+          <p className="hidden text-caption text-muted-foreground sm:block">
+            {t(($) => $.workflows.editor.graph_hint)}
+          </p>
+        )}
+      </div>
+
+      {view === "graph" && (
+        <WorkflowGraph
+          nodes={graphNodes}
+          edges={graphEdges}
+          onSelect={setSelected}
+          legend={{
+            next: t(($) => $.workflows.editor.next),
+            back: t(($) => $.workflows.editor.back),
+          }}
+        />
+      )}
+
+      <div className={cn("grid items-start gap-5", view === "list" && "lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]")}>
+        <div className={cn("min-w-0", view === "graph" && "hidden")}>
           <ol className="space-y-2">
             {card(listed[0]!)}
             {card(listed[1]!)}
