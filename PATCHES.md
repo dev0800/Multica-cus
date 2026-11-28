@@ -65,7 +65,15 @@ JetBrains Mono(wght) → `--font-jetbrains-mono`；Source Serif 4(opsz) → `--f
 | `apps/web/app/[workspaceSlug]/(dashboard)/workflows/graphs/[id]/page.tsx` | 画布路由 |
 | `WORKFLOW-ENGINE.md` | 执行语义、API/UI 草案、P0–P5 里程碑 |
 
-P1 边界：画布只读；编辑、执行器、运行态叠加分别在 P2/P3/P4。
+P2（已完成）：
+| 文件 | 改动 |
+|---|---|
+| `server/internal/handler/workflow_graphs_update.go` | `PUT /api/workflow-graphs/{id}` 整体替换；已有运行历史时拒绝 |
+| `server/cmd/server/router.go` | 注册 PUT |
+| `packages/core/api/client.ts` | `updateWorkflowGraph()` |
+| `packages/views/workflows/workflow-graph-canvas-page.tsx` | 可编辑画布：拖拽节点、连线模式、属性面板、出边管理、增删节点/阶段、自动布局、保存 |
+
+P2 边界：执行器与运行态叠加在 P3/P4。
 
 ## 升级流程
 

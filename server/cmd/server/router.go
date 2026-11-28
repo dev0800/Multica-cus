@@ -2561,6 +2561,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				r.Get("/", h.ListWorkflowGraphs)
 				r.Post("/", h.CreateWorkflowGraph)
 				r.Get("/{id}", h.GetWorkflowGraph)
+				r.Put("/{id}", h.UpdateWorkflowGraph)
 			})
 
 			// Pins

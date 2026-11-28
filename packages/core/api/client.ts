@@ -5809,6 +5809,13 @@ export class ApiClient {
     return this.fetch(`/api/workflow-graphs/${encodeURIComponent(id)}`);
   }
 
+  async updateWorkflowGraph(id: string, body: unknown): Promise<unknown> {
+    return this.fetch(`/api/workflow-graphs/${encodeURIComponent(id)}`, {
+      method: "PUT",
+      body: JSON.stringify(body),
+    });
+  }
+
   // Workspace-wide autopilot runs, newest first. Read-only view behind the
   // workflow runs page.
   async listWorkspaceRuns(params?: { status?: string; limit?: number; offset?: number }): Promise<{ runs: unknown[] }> {
