@@ -459,6 +459,12 @@ export function AppRail({
       label: t(($) => $.rail.autopilots),
       fullLabel: t(($) => $.nav.autopilots),
     },
+    workflows: {
+      href: p.workflows(),
+      icon: routeIconForPath(p.workflows()),
+      label: t(($) => $.rail.workflows),
+      fullLabel: t(($) => $.nav.workflows),
+    },
   };
 
   // The 34px workspace tile is centred on the card's 48px header band, so it

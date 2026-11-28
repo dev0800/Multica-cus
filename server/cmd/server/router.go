@@ -2553,6 +2553,9 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				})
 			})
 
+			// Workspace-wide runs (workflow runs page)
+			r.Get("/api/runs", h.ListWorkspaceRuns)
+
 			// Pins
 			r.Route("/api/pins", func(r chi.Router) {
 				r.Get("/", h.ListPins)

@@ -42,7 +42,8 @@ export type RouteIconName =
   | "FileArchive"
   | "FileAudio"
   | "FileVideo"
-  | "FileQuestion";
+  | "FileQuestion"
+  | "Workflow";
 
 /** i18n label key (under the `layout.nav` namespace) for a page. */
 export type NavLabelKey =
@@ -53,6 +54,7 @@ export type NavLabelKey =
   | "projects"
   | "views"
   | "autopilots"
+  | "workflows"
   | "agents"
   | "squads"
   | "usage"
@@ -71,6 +73,7 @@ export type WorkspacePageKey =
   | "projects"
   | "views"
   | "autopilots"
+  | "workflows"
   | "agents"
   | "squads"
   | "usage"
@@ -101,6 +104,7 @@ export const WORKSPACE_PAGES: Record<WorkspacePageKey, WorkspacePage> = {
   projects: { segment: "projects", icon: "FolderKanban", navKey: "projects" },
   views: { segment: "views", icon: "Layers", navKey: "views" },
   autopilots: { segment: "autopilots", icon: "Zap", navKey: "autopilots" },
+  workflows: { segment: "workflows", icon: "Workflow", navKey: "workflows" },
   agents: { segment: "agents", icon: "Bot", navKey: "agents" },
   squads: { segment: "squads", icon: "Users", navKey: "squads" },
   usage: { segment: "usage", icon: "BarChart3", navKey: "usage" },

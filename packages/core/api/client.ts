@@ -5800,6 +5800,16 @@ export class ApiClient {
     );
   }
 
+  // Workspace-wide autopilot runs, newest first. Read-only view behind the
+  // workflow runs page.
+  async listWorkspaceRuns(params?: { status?: string; limit?: number; offset?: number }): Promise<{ runs: unknown[] }> {
+    const search = new URLSearchParams();
+    if (params?.status) search.set("status", params.status);
+    if (params?.limit) search.set("limit", String(params.limit));
+    if (params?.offset) search.set("offset", String(params.offset));
+    return this.fetch<{ runs: unknown[] }>(`/api/runs?${search}`);
+  }
+
   async listAutopilotRuns(id: string, params?: { limit?: number; offset?: number }): Promise<ListAutopilotRunsResponse> {
     const search = new URLSearchParams();
     if (params?.limit) search.set("limit", params.limit.toString());

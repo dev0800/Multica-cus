@@ -9,6 +9,7 @@
     "test": "vitest run"
   },
   "exports": {
+    "./workflows/workflow-runs-page": "./workflows/workflow-runs-page.tsx",
     "./navigation": "./navigation/index.ts",
     "./dev-toolbar": "./dev-toolbar/index.ts",
     "./common/actor-avatar": "./common/actor-avatar.tsx",

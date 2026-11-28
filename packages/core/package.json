@@ -135,6 +135,7 @@
     "./quick-actions/mutations": "./quick-actions/mutations.ts",
     "./autopilots": "./autopilots/index.ts",
     "./autopilots/queries": "./autopilots/queries.ts",
+    "./autopilots/workspace-runs": "./autopilots/workspace-runs.ts",
     "./autopilots/mutations": "./autopilots/mutations.ts",
     "./pins": "./pins/index.ts",
     "./command-bar": "./command-bar/index.ts",

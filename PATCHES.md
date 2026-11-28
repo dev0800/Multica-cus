@@ -31,6 +31,26 @@ JetBrains Mono(wght) → `--font-jetbrains-mono`；Source Serif 4(opsz) → `--f
 | `packages/views/workflows/workflow-editor-page.tsx` | 编辑器顶部「列表 / 图形」切换；图形模式点节点选中并编辑交接 |
 | `packages/views/locales/*/issues.json` | 新增 3 个 key：`workflows.editor.view_list` / `view_graph` / `graph_hint`（8 种语言） |
 
+## 4. 工作流「运行 / 管理」页面（功能扩展）
+
+| 文件 | 改动 |
+|---|---|
+| `server/internal/handler/workspace_runs.go` | 新增：`GET /api/runs` 工作区级运行列表（autopilot_run ⋈ autopilot ⋈ issue，支持 status/limit/offset） |
+| `server/cmd/server/router.go` | 注册 `/api/runs` |
+| `packages/core/autopilots/workspace-runs.ts` | 新增：运行列表 query options 与类型 |
+| `packages/core/api/client.ts` | 新增 `listWorkspaceRuns()` |
+| `packages/views/workflows/workflow-runs-page.tsx` | 新增：工作流页（运行 / 管理 两个标签） |
+| `packages/views/layout/panels/workflows-panel.tsx` | 新增：侧边栏工作流面板（运行 / 管理入口） |
+| `apps/web/app/[workspaceSlug]/(dashboard)/workflows/page.tsx` | 新增路由 `/…/workflows` |
+| `packages/core/paths/{spaces,paths,reserved-slugs,route-icons}.ts` | 新增 `workflows` 空间/路径/图标 |
+| `packages/views/layout/{app-rail,space-panel,route-icon-components}.tsx` | 侧边栏与图标注册 |
+| `packages/views/search/use-root-model.ts` | 命令面板关键词 |
+| `packages/{views,core}/package.json` | 新模块的 exports 登记 |
+| `packages/views/locales/*/layout.json` | `nav.workflows` / `rail.workflows`（8 种语言） |
+
+**已知边界（MVP 只读）**：运行页展示触发时间、状态、来源、耗时、关联工单、失败原因；
+阶段级耗时/重试/子任务尚未落表，需要后端把运行步骤持久化后再做。
+
 ## 升级流程
 
 ```bash

@@ -14,7 +14,8 @@
     "apps": "Apps",
     "settings": "Settings",
     "views": "Views",
-    "docs": "Docs"
+    "docs": "Docs",
+    "workflows": "Workflows"
   },
   "tab": {
     "issue": "Issue",
@@ -124,7 +125,8 @@
     "copy_workspace_link": "Copy workspace link",
     "workspace_meta_one": "{{slug}} · {{count}} member",
     "workspace_meta_other": "{{slug}} · {{count}} members",
-    "docs": "Docs"
+    "docs": "Docs",
+    "workflows": "Flows"
   },
   "bottom_bar": {
     "label": "Status bar",
