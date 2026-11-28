@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter, Geist_Mono, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@multica/ui/components/ui/sonner";
 import { cn } from "@multica/ui/lib/utils";
@@ -38,11 +38,13 @@ import "./globals.css";
 // keep the open text design, while titles and headings get Inter Display's
 // tighter spacing and finer details automatically (`font-optical-sizing: auto`
 // is the CSS default). Keep in sync with desktop's `opsz.css` import.
-const inter = Inter({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
+const inter = localFont({
+  src: [
+    { path: "./fonts/inter-latin-opsz-normal.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/inter-latin-opsz-italic.woff2", weight: "100 900", style: "italic" },
+  ],
   variable: "--font-inter",
+  display: "swap",
 });
 // Mono font has no explicit CJK fallback: CJK chars in code blocks are inherently
 // non-aligned with a mono grid (Chinese is proportional), so listing CJK fonts
@@ -50,14 +52,15 @@ const inter = Inter({
 // the rare mixed case correctly. `--font-mono` itself is composed in
 // ./globals.css so the Appearance code font can replace it without losing the
 // Geist family, which the monospace UI font still uses.
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
+const geistMono = localFont({
+  src: [{ path: "./fonts/geist-mono-latin-wght-normal.woff2", weight: "100 900", style: "normal" }],
   variable: "--font-geist-mono",
+  display: "swap",
 });
 // Optional code font from the Appearance settings. Not preloaded: the face is
 // only fetched once something renders with it.
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: [{ path: "./fonts/jetbrains-mono-latin-wght-normal.woff2", weight: "100 900", style: "normal" }],
   variable: "--font-jetbrains-mono",
   preload: false,
 });
@@ -67,10 +70,13 @@ const jetbrainsMono = JetBrains_Mono({
 // by next/font's synthetic fallback metrics, same as Inter. No `fallback`:
 // next/font writes it into the variable, and the stacks built on it in
 // ./globals.css differ in whether they may end with a generic family.
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
+const sourceSerif = localFont({
+  src: [
+    { path: "./fonts/source-serif-4-latin-opsz-normal.woff2", weight: "200 900", style: "normal" },
+    { path: "./fonts/source-serif-4-latin-opsz-italic.woff2", weight: "200 900", style: "italic" },
+  ],
   variable: "--font-source-serif",
+  display: "swap",
 });
 
 export const viewport: Viewport = {
