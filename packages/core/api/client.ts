@@ -5800,6 +5800,15 @@ export class ApiClient {
     );
   }
 
+  // Node-graph workflows (workflow engine P1).
+  async listWorkflowGraphs(): Promise<{ graphs: unknown[] }> {
+    return this.fetch<{ graphs: unknown[] }>(`/api/workflow-graphs`);
+  }
+
+  async getWorkflowGraph(id: string): Promise<unknown> {
+    return this.fetch(`/api/workflow-graphs/${encodeURIComponent(id)}`);
+  }
+
   // Workspace-wide autopilot runs, newest first. Read-only view behind the
   // workflow runs page.
   async listWorkspaceRuns(params?: { status?: string; limit?: number; offset?: number }): Promise<{ runs: unknown[] }> {

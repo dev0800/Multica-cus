@@ -9,6 +9,7 @@ import {
   workspaceRunsOptions,
   type WorkspaceRun,
 } from "@multica/core/autopilots/workspace-runs";
+import { workflowGraphsOptions } from "@multica/core/workflows/graphs";
 import { cn } from "@multica/ui/lib/utils";
 
 const RUN_STATUS: Record<string, { label: string; tone: string; dot: string }> = {
@@ -256,12 +257,46 @@ function ManageTab() {
   const wsId = useWorkspaceId();
   const p = useWorkspacePaths();
   const { workflows, isLoaded } = useIssueWorkflows(wsId);
+  const { data: graphData } = useQuery(workflowGraphsOptions(wsId));
+  const graphs = graphData?.graphs ?? [];
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
       <div className="mx-auto max-w-4xl space-y-3">
         <p className="text-caption leading-5 text-muted-foreground">
-          工作流定义（状态链 + 交接）。编辑入口在设置页，这里看使用情况。
+          节点工作流（图引擎）。点「打开」查看节点与连线。
+        </p>
+        {graphs.length === 0 && (
+          <p className="text-caption text-muted-foreground">还没有节点工作流。</p>
+        )}
+        {graphs.map((graph) => (
+          <div
+            key={graph.id}
+            className="flex items-center gap-4 rounded-xl border border-surface-border bg-card px-4 py-3"
+          >
+            <div className="min-w-0 flex-1">
+              <p className="flex items-center gap-2 text-body font-medium">
+                <span className="truncate">{graph.name}</span>
+                <span className="shrink-0 rounded-full border border-surface-border px-1.5 py-0.5 text-caption text-muted-foreground">
+                  {graph.status} · v{graph.version}
+                </span>
+              </p>
+              <p className="mt-0.5 truncate text-caption text-muted-foreground">
+                {graph.node_count} 节点 · {graph.run_count} 次运行
+                {graph.description ? ` · ${graph.description}` : ""}
+              </p>
+            </div>
+            <a
+              href={`${p.workflows()}/graphs/${graph.id}`}
+              className="shrink-0 text-caption text-primary hover:underline"
+            >
+              打开
+            </a>
+          </div>
+        ))}
+
+        <p className="pt-2 text-caption leading-5 text-muted-foreground">
+          状态链工作流（现有模型）。编辑入口在设置页。
         </p>
         {!isLoaded && <p className="text-caption text-muted-foreground">加载中…</p>}
         {isLoaded && workflows.length === 0 && (

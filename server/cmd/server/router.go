@@ -2556,6 +2556,13 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 			// Workspace-wide runs (workflow runs page)
 			r.Get("/api/runs", h.ListWorkspaceRuns)
 
+			// Workflow graphs (node-graph engine)
+			r.Route("/api/workflow-graphs", func(r chi.Router) {
+				r.Get("/", h.ListWorkflowGraphs)
+				r.Post("/", h.CreateWorkflowGraph)
+				r.Get("/{id}", h.GetWorkflowGraph)
+			})
+
 			// Pins
 			r.Route("/api/pins", func(r chi.Router) {
 				r.Get("/", h.ListPins)

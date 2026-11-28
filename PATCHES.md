@@ -51,6 +51,22 @@ JetBrains Mono(wght) → `--font-jetbrains-mono`；Source Serif 4(opsz) → `--f
 **已知边界（MVP 只读）**：运行页展示触发时间、状态、来源、耗时、关联工单、失败原因；
 阶段级耗时/重试/子任务尚未落表，需要后端把运行步骤持久化后再做。
 
+## 5. 节点工作流引擎（P0 + P1）
+
+| 文件 | 改动 |
+|---|---|
+| `server/migrations/758_workflow_graph.{up,down}.sql` | 6 张表：graph / stage / node / edge / graph_run / node_run |
+| `server/internal/handler/workflow_graphs.go` | `GET/POST /api/workflow-graphs`、`GET /api/workflow-graphs/{id}` |
+| `server/cmd/server/router.go` | 注册上述路由 |
+| `packages/core/workflows/graphs.ts` | 类型 + query options |
+| `packages/core/api/client.ts` | `listWorkflowGraphs` / `getWorkflowGraph` |
+| `packages/views/workflows/workflow-graph-canvas-page.tsx` | 只读节点画布（阶段分组、节点卡片、next/back/exception 边） |
+| `packages/views/workflows/workflow-runs-page.tsx` | 管理标签页增加「节点工作流」列表与「打开」 |
+| `apps/web/app/[workspaceSlug]/(dashboard)/workflows/graphs/[id]/page.tsx` | 画布路由 |
+| `WORKFLOW-ENGINE.md` | 执行语义、API/UI 草案、P0–P5 里程碑 |
+
+P1 边界：画布只读；编辑、执行器、运行态叠加分别在 P2/P3/P4。
+
 ## 升级流程
 
 ```bash

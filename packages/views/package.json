@@ -93,7 +93,8 @@
     "./locales/es": "./locales/es.ts",
     "./locales/ru": "./locales/ru.ts",
     "./locales/*": "./locales/*",
-    "./docs": "./docs/index.ts"
+    "./docs": "./docs/index.ts",
+    "./workflows/workflow-graph-canvas-page": "./workflows/workflow-graph-canvas-page.tsx"
   },
   "dependencies": {
     "@base-ui/react": "catalog:",
