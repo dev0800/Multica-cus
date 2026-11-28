@@ -1,0 +1,49 @@
+# 本地改动清单（相对上游 multica-ai/multica）
+
+本仓库是 [multica-ai/multica](https://github.com/multica-ai/multica) 的私人自托管版本，
+在上游 `main` 之上有下面几处改动。**升级上游时按此清单核对冲突。**
+
+上游基线：`105434734 feat(agents): let agent owners restrict who sees tool details in run logs (MUL-10284) (#11727)`
+
+## 1. 国内网络适配（构建必需）
+
+| 文件 | 改动 | 原因 |
+|---|---|---|
+| `Dockerfile` | `ENV GOPROXY=https://goproxy.cn,direct GOSUMDB=off`；Alpine 源换 `mirrors.aliyun.com` | `proxy.golang.org` 不通 |
+| `Dockerfile.web` | `ENV npm_config_registry` / `COREPACK_NPM_REGISTRY=https://registry.npmmirror.com`；Alpine 源换阿里 | npmjs 只有 ~150KB/s |
+| `.npmrc` | 追加 `registry=https://registry.npmmirror.com` | 同上 |
+
+## 2. 字体本地化（构建必需）
+
+| 文件 | 改动 | 原因 |
+|---|---|---|
+| `apps/web/app/layout.tsx` | `next/font/google` → `next/font/local` | 构建期访问 fonts.googleapis.com 完全不通 |
+| `apps/web/app/fonts/*.woff2` | 新增 6 个字体文件（Inter / Geist Mono / JetBrains Mono / Source Serif 4） | 来自 `@fontsource-variable/*`，与桌面端同源 |
+
+映射：Inter(opsz) → `--font-inter`；Geist Mono(wght) → `--font-geist-mono`；
+JetBrains Mono(wght) → `--font-jetbrains-mono`；Source Serif 4(opsz) → `--font-source-serif`。
+
+## 3. 工作流图形视图（功能扩展）
+
+| 文件 | 改动 |
+|---|---|
+| `packages/views/workflows/workflow-graph.tsx` | 新增：SVG 节点画布，实线=next，虚线=back |
+| `packages/views/workflows/workflow-editor-page.tsx` | 编辑器顶部「列表 / 图形」切换；图形模式点节点选中并编辑交接 |
+| `packages/views/locales/*/issues.json` | 新增 3 个 key：`workflows.editor.view_list` / `view_graph` / `graph_hint`（8 种语言） |
+
+## 升级流程
+
+```bash
+cd /root/multica            # WSL 内
+git fetch upstream --tags   # upstream 走 ghfast.top 代理
+git log --oneline HEAD..upstream/main | head -20
+git merge upstream/main     # 或 git rebase upstream/main
+# 冲突高发文件：Dockerfile、Dockerfile.web、.npmrc、apps/web/app/layout.tsx、workflow-editor-page.tsx
+docker compose -f docker-compose.selfhost.yml -f docker-compose.selfhost.build.yml build
+docker compose -f docker-compose.selfhost.yml -f docker-compose.selfhost.build.yml up -d
+```
+
+## 不要提交的东西
+
+- `.env`（已在 `.gitignore`，含 JWT_SECRET / 数据库密码）
+- `node_modules`、`.next`、构建产物
